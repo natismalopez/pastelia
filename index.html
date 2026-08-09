@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastelia · Sabores que reúnen, momentos que perduran</title>
+<meta name="description" content="Pastelia — repostería artesanal de galletas, cinnamon rolls y pasteles a tu medida. Hechos despacio, para compartir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F3;
+    --cream-2:#FDEDE2;
+    --pink:#F7CBD6;
+    --pink-deep:#F0A7BB;
+    --rose:#8C3A52;
+    --rose-dark:#5E2438;
+    --gold:#E3A94B;
+    --gold-soft:#F3D9A8;
+    --ink:#4A2A32;
+    --line: rgba(140,58,82,.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    color:var(--rose-dark);
+  }
+  a{color:inherit;}
+  img{display:block; width:100%; height:100%; object-fit:cover;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-size:.74rem; letter-spacing:.16em; text-transform:uppercase;
+    font-weight:700; color:var(--pink-deep);
+  }
+
+  .ph{
+    position:relative; overflow:hidden; background:
+      repeating-linear-gradient(135deg, var(--cream-2), var(--cream-2) 10px, #FBDCE3 10px, #FBDCE3 20px);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ph::after{
+    content: attr(data-label);
+    position:absolute; inset:auto 10px 10px 10px;
+    font-family:'Quicksand'; font-size:.68rem; font-weight:700;
+    letter-spacing:.03em; color:var(--rose-dark);
+    background:rgba(255,248,243,.92); padding:6px 10px; border-radius:20px;
+    text-align:center; text-transform:uppercase;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,248,243,.9); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Fraunces'; font-weight:700; font-size:1.3rem; color:var(--rose-dark);}
+  .logo-mark{width:40px; height:40px; flex-shrink:0; border-radius:50%; overflow:hidden; border:2px solid var(--pink);}
+  .logo-mark img{object-fit:cover;}
+  .navlinks{display:flex; gap:32px; font-size:.92rem; font-weight:600; list-style:none;}
+  .navlinks a{text-decoration:none; opacity:.8; transition:opacity .15s; color:var(--rose-dark);}
+  .navlinks a:hover{opacity:1; color:var(--pink-deep);}
+  .nav-cta{
+    background:var(--rose); color:var(--cream); padding:10px 22px; border-radius:30px;
+    font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap;
+  }
+
+  .bite-divider{width:100%; height:26px; display:block; color:var(--cream);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:60px 0 40px;}
+  .hero-grid{display:flex; align-items:center; gap:56px;}
+  .hero-grid > div:first-child{flex:1.05 1 0;}
+  .hero-grid > .hero-photo{flex:.95 1 0;}
+  .hero h1{font-size:clamp(2.3rem, 4.6vw, 3.6rem); margin:14px 0 20px;}
+  .hero h1 em{font-style:italic; color:var(--pink-deep);}
+  .hero p.lead{font-size:1.08rem; max-width:46ch; color:#6b4652; margin-bottom:30px;}
+  .btn-row{display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:15px 30px; border-radius:32px; font-weight:700;
+    text-decoration:none; font-size:.96rem; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--rose); color:var(--cream); box-shadow:0 10px 22px -8px rgba(140,58,82,.5);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid var(--rose-dark); color:var(--rose-dark);}
+  .hero-photo{height:520px; border-radius:26px; overflow:hidden; box-shadow:0 24px 50px -20px rgba(140,58,82,.35);}
+  .hero-note{font-size:.82rem; margin-top:14px; color:#8a6b74;}
+
+  section{padding:76px 0;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-top:8px;}
+  .section-head p{color:#6b4652; margin-top:12px; font-size:1rem;}
+
+  /* ---------- seleccion (triada) ---------- */
+  .grid-3{display:flex; flex-wrap:wrap; gap:26px;}
+  .grid-3 > *{flex:1 1 300px;}
+
+  /* ---------- franja de beneficios ---------- */
+  .benefits{background:var(--pink); border-radius:24px; padding:30px 40px;}
+  .ben-row{display:flex; flex-wrap:wrap; gap:30px;}
+  .ben{flex:1 1 220px; display:flex; gap:14px; align-items:flex-start;}
+  .ben-icon{
+    width:38px; height:38px; border-radius:50%; background:var(--cream); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+  .ben b{display:block; font-family:'Fraunces'; font-size:1rem; color:var(--rose-dark); margin-bottom:2px;}
+  .ben span{font-size:.86rem; color:#6e2e42;}
+
+  /* ---------- preguntas frecuentes ---------- */
+  .faq-list{display:flex; flex-direction:column; gap:0;}
+  .faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
+  .faq-item:first-child{border-top:1px solid var(--line);}
+  .faq-item h3{font-size:1.02rem; margin-bottom:8px;}
+  .faq-item p{font-size:.93rem; color:#6b4652; max-width:70ch;}
+
+  /* ---------- cerca, aunque esten lejos ---------- */
+  .close-card{display:flex; flex-direction:column; gap:14px;}
+  .close-photo{height:260px; border-radius:20px; overflow:hidden; box-shadow:0 16px 34px -18px rgba(140,58,82,.3);}
+  .close-caption{font-size:.88rem; color:#6b4652; padding:0 4px;}
+  .card{
+    background:#fff; border-radius:20px; overflow:hidden; border:1px solid var(--line);
+    transition:transform .18s ease, box-shadow .18s ease;
+    display:flex; flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 20px 36px -18px rgba(140,58,82,.28);}
+  .card-photo{height:260px; overflow:hidden;}
+  .card-body{padding:20px 22px 24px; display:flex; flex-direction:column; flex:1;}
+  .card-body h3{font-size:1.15rem; margin-bottom:6px;}
+  .card-body .desc{font-size:.9rem; color:#7a5a63; margin-bottom:14px; flex:1;}
+  .card-foot{display:flex; align-items:center; justify-content:space-between;}
+  .price{font-family:'Fraunces'; font-weight:700; font-size:1.1rem; color:var(--rose);}
+  .tag{
+    font-size:.66rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700;
+    background:var(--gold-soft); color:#7a4f14; padding:4px 10px; border-radius:20px;
+  }
+
+  /* ---------- historia ---------- */
+  .story{background:var(--pink); color:var(--rose-dark); border-radius:30px; overflow:hidden;}
+  .story-grid{display:flex; align-items:stretch;}
+  .story-grid > *{flex:1 1 0;}
+  .story-photo{min-height:420px;}
+  .story-copy{padding:52px 48px; display:flex; flex-direction:column; justify-content:center;}
+  .story-copy .eyebrow{color:var(--rose);}
+  .story-copy h2{color:var(--rose-dark); font-size:clamp(1.6rem,3vw,2.1rem); margin:10px 0 18px;}
+  .story-copy p{opacity:.92; font-size:1rem; max-width:48ch; color:#6e2e42;}
+  .story-copy p + p{margin-top:14px;}
+
+  /* ---------- producto destacado ---------- */
+  .feature{display:flex; align-items:center; gap:56px;}
+  .feature > .feature-photo{flex:.9 1 0;}
+  .feature > .feature-copy{flex:1.1 1 0;}
+  .feature-photo{height:440px; border-radius:24px; overflow:hidden; box-shadow:0 20px 44px -18px rgba(140,58,82,.3);}
+  .feature-copy .eyebrow{margin-bottom:10px;}
+  .feature-copy h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:16px;}
+  .feature-copy p{color:#6b4652; margin-bottom:22px; max-width:50ch;}
+  .sense-row{display:flex; gap:22px; flex-wrap:wrap; margin-top:24px;}
+  .sense{text-align:left; font-size:.85rem; color:#6b4652; max-width:140px;}
+  .sense b{display:block; font-family:'Fraunces'; font-size:1rem; color:var(--rose-dark); margin-bottom:2px;}
+
+  /* ---------- ocasiones especiales ---------- */
+  .occasions{background:var(--cream-2); border-radius:30px; padding:56px 48px;}
+  .occ-grid{display:flex; flex-wrap:wrap; gap:30px; align-items:center;}
+  .occ-copy{flex:1 1 280px;}
+  .occ-photo{flex:1 1 220px;}
+  .occ-copy{grid-column:1/2;}
+  .occ-copy h2{font-size:clamp(1.6rem,3vw,2.2rem); margin:10px 0 16px;}
+  .occ-copy p{color:#6b4652; margin-bottom:20px;}
+  .occ-photo{border-radius:20px; height:400px; overflow:hidden; box-shadow:0 18px 38px -18px rgba(140,58,82,.3);}
+  .occ-photo.small{height:400px;}
+  .occ-photo img{object-position:center 40%;}
+
+  /* ---------- testimonios ---------- */
+  .grid-3.testi{gap:22px;}
+  .testi-card{background:#fff; border-radius:20px; padding:26px 24px; border:1px solid var(--line);}
+  .stars{color:var(--gold); letter-spacing:2px; margin-bottom:12px; font-size:.95rem;}
+  .testi-card p.quote{font-size:.94rem; color:#5a3540; margin-bottom:18px;}
+  .testi-who{display:flex; align-items:center; gap:12px;}
+  .avatar{
+    width:42px; height:42px; border-radius:50%; flex-shrink:0;
+    background:var(--pink); color:var(--rose-dark); font-family:'Fraunces'; font-weight:700;
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+  }
+  .testi-name{font-weight:700; font-size:.9rem; color:var(--rose-dark);}
+  .testi-loc{font-size:.78rem; color:#8a6b74;}
+
+  /* ---------- pedido / cta ---------- */
+  .order{
+    background:var(--rose-dark); color:var(--cream); border-radius:30px; padding:56px 48px;
+    display:flex; align-items:center; gap:48px; flex-wrap:wrap;
+  }
+  .order > div:first-child{flex:1.1 1 320px;}
+  .order > .steps{flex:.9 1 260px;}
+  .order h2{color:var(--cream); font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:14px;}
+  .order p{opacity:.88; max-width:46ch; margin-bottom:26px;}
+  .steps{list-style:none; counter-reset:step; display:flex; flex-direction:column; gap:16px;}
+  .steps li{
+    counter-increment:step; display:flex; gap:14px; align-items:flex-start; font-size:.92rem;
+  }
+  .steps li::before{
+    content: counter(step);
+    background:var(--gold); color:var(--rose-dark); font-weight:700; font-family:'Fraunces';
+    width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-size:.9rem;
+  }
+  .order-note{font-size:.8rem; opacity:.7; margin-top:22px;}
+  .btn-cream{background:var(--cream); color:var(--rose-dark);}
+
+  /* ---------- footer ---------- */
+  footer{padding:52px 0 40px; border-top:1px solid var(--line); margin-top:20px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;}
+  .foot-brand{max-width:280px;}
+  .foot-brand p{font-size:.88rem; color:#7a5a63; margin-top:10px;}
+  .foot-cols{display:flex; gap:64px; flex-wrap:wrap;}
+  .foot-col h4{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px; color:#a3818a;}
+  .foot-col a, .foot-col p{display:block; font-size:.9rem; text-decoration:none; margin-bottom:8px; color:var(--rose-dark);}
+  .social{display:flex; gap:12px; margin-top:14px;}
+  .social a{
+    width:36px; height:36px; border-radius:50%; border:1.5px solid var(--rose-dark);
+    display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:.8rem;
+  }
+  .fine{text-align:center; font-size:.78rem; color:#a3818a; margin-top:40px;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .hero-grid, .story-grid, .feature, .order{flex-direction:column;}
+    .story-photo{min-height:260px;}
+    .grid-3{flex-direction:column;}
+    .order, .occasions{padding:38px 26px;}
+    .occ-grid{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <div class="logo-mark"><img src="images/logo-pastelia.jpg" alt="Logo Pastelia Repostería"></div>
+      Pastelia
+    </div>
+    <ul class="navlinks">
+      <li><a href="#seleccion">Selección</a></li>
+      <li><a href="#ocasiones">Ocasiones</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a href="#pedido" class="nav-cta">Pide tu caja</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Repostería artesanal · hecha despacio</span>
+      <h1>Sabores que reúnen,<br><em>momentos</em> que perduran.</h1>
+      <p class="lead">Galletas, cinnamon rolls y pasteles horneados en lotes pequeños, pensados para compartir en mesa — no para el aparador.</p>
+      <div class="btn-row">
+        <a href="#pedido" class="btn btn-primary">Pide tu caja</a>
+        <a href="#seleccion" class="btn btn-ghost">Ver selección</a>
+      </div>
+      <p class="hero-note">Entrega en CDMX y zona oriente · pedidos con 48 h de anticipación.</p>
+    </div>
+    <div class="hero-photo"><img src="images/hero-cookies-leche.jpg" alt="Galletas Pastelia recién horneadas junto a un vaso de leche"></div>
+  </div>
+</section>
+
+<svg class="bite-divider" viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0,0 L1200,0 L1200,14 C1150,26 1100,4 1050,16 C1000,26 950,6 900,14 C850,24 800,4 750,16 C700,26 650,6 600,14 C550,24 500,4 450,16 C400,26 350,6 300,14 C250,24 200,4 150,16 C100,26 50,6 0,14 Z" fill="var(--cream)"/></svg>
+
+<!-- ============ FRANJA DE BENEFICIOS ============ -->
+<section id="beneficios" style="padding-top:20px; padding-bottom:20px;">
+  <div class="wrap">
+    <div class="benefits">
+      <div class="ben-row">
+        <div class="ben">
+          <div class="ben-icon">🥣</div>
+          <div><b>Horneado el mismo día</b><span>Nada se hornea con días de anticipación. Sale del horno el día que lo recibes.</span></div>
+        </div>
+        <div class="ben">
+          <div class="ben-icon">🧈</div>
+          <div><b>Ingredientes reales</b><span>Mantequilla, huevo y chocolate de verdad. Sin premezclas ni sustitutos.</span></div>
+        </div>
+        <div class="ben">
+          <div class="ben-icon">📦</div>
+          <div><b>Llega listo para regalar</b><span>Empaque cuidado, para que no tengas que hacer nada más.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELECCION (triada) ============ -->
+<section id="seleccion">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Nuestra selección</span>
+      <h2>Tres favoritos para empezar</h2>
+      <p>El cerebro retiene mejor la información agrupada de tres en tres: por eso empezamos aquí, no con el catálogo completo.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-photo"><img src="images/cookies-funfetti-stack.jpg" alt="Torre de galletas funfetti Pastelia"></div>
+        <div class="card-body">
+          <h3>Funfetti Box</h3>
+          <p class="desc">6 galletas de fiesta, centro suave y chispas de color en cada mordida.</p>
+          <div class="card-foot"><span class="price">$320</span><span class="tag">Más pedida</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-photo"><img src="images/cinnamon-rolls.jpg" alt="Cinnamon rolls Pastelia recién glaseados"></div>
+        <div class="card-body">
+          <h3>Cinnamon Rolls</h3>
+          <p class="desc">Rollos de canela recién horneados con glaseado de queso crema.</p>
+          <div class="card-foot"><span class="price">$280</span><span class="tag">Recién salido</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-photo"><img src="images/pastel-chocolate-frutos.jpg" alt="Pastel de chocolate con fresas y frutos rojos Pastelia"></div>
+        <div class="card-body">
+          <h3>Pasteles a tu Medida</h3>
+          <p class="desc">Naked cake de chocolate con frutos rojos, ideal para celebrar en grande.</p>
+          <div class="card-foot"><span class="price">Desde $650</span><span class="tag">Para celebrar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORIA ============ -->
+<section id="historia">
+  <div class="wrap">
+    <div class="story">
+      <div class="story-grid">
+        <div class="story-photo"><img src="images/hero-manos-roll.jpg" alt="Manos compartiendo un cinnamon roll recién horneado"></div>
+        <div class="story-copy">
+          <span class="eyebrow">Nuestra historia</span>
+          <h2>Horneado despacio, a propósito.</h2>
+          <p>Pastelia nació de una idea simple: que hornear no tiene que ir rápido para ser bueno. Cada receta se prueba varias veces antes de llegar a tu mesa.</p>
+          <p>No vendemos solo postres — creamos el momento en el que alguien parte un pan tibio con las manos y lo comparte con quien tiene cerca.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTO DESTACADO ============ -->
+<section id="destacado">
+  <div class="wrap feature">
+    <div class="feature-photo"><img src="images/cookie-chocolate.jpg" alt="Galleta doble chocolate Pastelia partida, mostrando el centro derretido"></div>
+    <div class="feature-copy">
+      <span class="eyebrow">Producto destacado</span>
+      <h2>La favorita: Doble Chocolate</h2>
+      <p>Centro denso y ligeramente derretido, orillas crujientes. La combinación exacta que hace que el primer mordisco se sienta como el mejor.</p>
+      <div class="sense-row">
+        <div class="sense"><b>Aroma</b>chocolate tostado y vainilla</div>
+        <div class="sense"><b>Textura</b>crujiente por fuera, fundente por dentro</div>
+        <div class="sense"><b>Presentación</b>empaque cuidado, lista para regalo</div>
+      </div>
+      <div class="btn-row" style="margin-top:28px;">
+        <a href="#pedido" class="btn btn-primary">Quiero una caja</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OCASIONES ESPECIALES ============ -->
+<section id="ocasiones">
+  <div class="wrap">
+    <div class="occasions">
+      <div class="occ-grid">
+        <div class="occ-copy">
+          <span class="eyebrow">Ocasiones especiales</span>
+          <h2>Para los días que sí importan.</h2>
+          <p>Cumpleaños, aniversarios o simplemente un "porque sí": diseñamos el postre alrededor del momento que vas a celebrar.</p>
+          <a href="#pedido" class="btn btn-primary">Cotizar mi pastel</a>
+        </div>
+        <div class="occ-photo"><img src="images/pastel-cumple.jpg" alt="Pastel de cumpleaños Pastelia con topper de Happy Birthday y bolitas de galleta"></div>
+        <div class="occ-photo small"><img src="images/cookie-redvelvet.jpg" alt="Galleta red velvet Pastelia individual"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERCA, AUNQUE ESTÉN LEJOS ============ -->
+<section id="cercania">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cerca, aunque estén lejos</span>
+      <h2>No hace falta estar ahí para celebrar juntos.</h2>
+      <p>Cuando no puedes estar presente, Pastelia llega por ti. Basta con ver a alguien disfrutar algo que tú elegiste para sentir que también estás en la mesa.</p>
+    </div>
+    <div class="grid-3 closeness">
+      <div class="close-card">
+        <div class="close-photo"><img src="images/regalo-pastel.jpg" alt="Mujer abriendo una caja de regalo con pastel Pastelia sobre la mesa"></div>
+        <p class="close-caption">Se manda con anticipación, para que llegue justo antes del momento.</p>
+      </div>
+      <div class="close-card">
+        <div class="close-photo"><img src="images/videollamada-cumple.jpg" alt="Persona sosteniendo un pastel frente a una videollamada familiar"></div>
+        <p class="close-caption">La videollamada se siente distinta cuando hay algo que soplar del otro lado.</p>
+      </div>
+      <div class="close-card">
+        <div class="close-photo"><img src="images/familia-abrazo.jpg" alt="Familia abrazándose alrededor de un pastel de cumpleaños"></div>
+        <p class="close-caption">Y cuando sí se puede estar cerca, el abrazo llega igual de fuerte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Lo que dicen</span>
+      <h2>Clientes que ya lo probaron</h2>
+    </div>
+    <div class="grid-3 testi">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Pedí la Funfetti Box para un cumpleaños y no sobró ni una. El empaque también se veía precioso.</p>
+        <div class="testi-who">
+          <div class="avatar">C</div>
+          <div><div class="testi-name">Camila R.</div><div class="testi-loc">CDMX</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Los cinnamon rolls llegaron tibios todavía. Se nota que están hechos con calma.</p>
+        <div class="testi-who">
+          <div class="avatar">D</div>
+          <div><div class="testi-name">Dante M.</div><div class="testi-loc">Nezahualcóyotl</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">El pastel de cumpleaños fue el favorito de toda la mesa. Ya es mi lugar de confianza.</p>
+        <div class="testi-who">
+          <div class="avatar">R</div>
+          <div><div class="testi-name">Renata O.</div><div class="testi-loc">CDMX</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS FRECUENTES ============ -->
+<section id="preguntas">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Antes de pedir</span>
+      <h2>Lo que casi siempre nos preguntan</h2>
+      <p>Resolver las dudas antes de que aparezcan hace que decidir sea más fácil.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>¿Con cuánta anticipación tengo que pedir?</h3>
+        <p>48 horas para cajas de galletas y cinnamon rolls. Para pasteles personalizados, de 4 a 5 días, porque se diseñan a partir de lo que quieras celebrar.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿A dónde entregan?</h3>
+        <p>CDMX y zona oriente del Estado de México. Si estás fuera de esa área, escríbenos: en varios casos hemos encontrado una forma de hacerlo llegar.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Cuánto duran los productos?</h3>
+        <p>Las galletas se mantienen en su mejor punto los primeros 3 días a temperatura ambiente, en recipiente cerrado. Los cinnamon rolls y pasteles se disfrutan mejor el mismo día.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Puedo pedir sin algún ingrediente?</h3>
+        <p>Sí, algunas recetas se pueden ajustar. Coméntanos qué necesitas evitar al momento de pedir y te decimos con honestidad qué opciones funcionan.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Cómo se paga?</h3>
+        <p>Transferencia o depósito. Se aparta con el 50% y el resto se liquida al momento de la entrega.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEDIDO / CTA ============ -->
+<section id="pedido">
+  <div class="wrap">
+    <div class="order">
+      <div>
+        <span class="eyebrow" style="color:var(--gold);">Cómo pedir</span>
+        <h2>De tu antojo a tu mesa, en 4 pasos</h2>
+        <p>Sin cuentas, sin complicaciones. Pides, confirmamos y horneamos para ti.</p>
+        <a href="#" class="btn btn-cream">Pedir por WhatsApp</a>
+        <p class="order-note">Pedidos con 48 h de anticipación · entrega en CDMX y zona oriente.</p>
+      </div>
+      <ol class="steps">
+        <li>Elige tu caja o pastel desde la selección de arriba.</li>
+        <li>Escríbenos por WhatsApp con tu pedido.</li>
+        <li>Confirmamos fecha y horneamos fresco.</li>
+        <li>Recibes tu caja tibia, lista para compartir.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <div class="logo-mark"><img src="images/logo-pastelia.jpg" alt="Logo Pastelia Repostería"></div>
+          Pastelia
+        </div>
+        <p>Repostería artesanal hecha en lotes pequeños. Sabores que reúnen, momentos que perduran.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Sitio</h4>
+          <a href="#seleccion">Selección</a>
+          <a href="#ocasiones">Ocasiones</a>
+          <a href="#testimonios">Testimonios</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contacto</h4>
+          <p>hola@pastelia.mx</p>
+          <p>Nezahualcóyotl, Edo. Méx.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="TikTok">TK</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">© 2026 Pastelia · Sitio de práctica académica, Neuromarketing Aplicado a la Experiencia Digital, UNITEC.</p>
+  </div>
+</footer>
+
+</body>
+</html>
